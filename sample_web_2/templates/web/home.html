@@ -1,0 +1,291 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Sushi Studio — Home{% endblock %}
+
+{% block content %}
+  <!-- Top header -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="#">
+        <span class="brand__mark">SHIRO</span>
+        <span class="brand__sub">OMAKASE</span>
+      </a>
+
+      <nav class="nav">
+        <a href="#menu">Menu</a>
+        <a href="#story">Story</a>
+        <a href="#experience">Experience</a>
+        <a href="#visit">Visit</a>
+      </nav>
+
+      <a class="btn btn--outline" href="#reserve">Reserve</a>
+    </div>
+  </header>
+
+  <!-- HERO (new format: split + vertical image rail + stat cards) -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Omakase • Mount Pleasant</p>
+        <h1 class="display">
+          A quiet room.<br>
+          Ingredients first.<br>
+          Precision always.
+        </h1>
+        <p class="lead">
+          Shiro is a modern omakase counter built around seasonality, restraint, and warm hospitality.
+          No clichés — just thoughtful craft and a clean, contemporary space.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#reserve">Book a seat</a>
+          <a class="btn btn--ghost" href="#menu">View menu</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat__num">12</div>
+            <div class="stat__label">Seats</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num">18–22</div>
+            <div class="stat__label">Courses</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num">Seasonal</div>
+            <div class="stat__label">Tasting</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__media">
+        <div class="rail">
+          <!-- Replace these with your own photos -->
+          <figure class="rail__img">
+            <img src="{% static 'images/hero-1.png' %}" alt="Nigiri close-up" loading="lazy">
+          </figure>
+          <figure class="rail__img">
+            <img src="{% static 'images/hero-2.png' %}" alt="Chef at the counter" loading="lazy">
+          </figure>
+          <figure class="rail__img">
+            <img src="{% static 'images/hero-3.png' %}" alt="Omakase plating" loading="lazy">
+          </figure>
+        </div>
+
+        <div class="hero__card">
+          <p class="card__kicker">Tonight’s note</p>
+          <p class="card__title">Winter citrus, warm rice, clean cuts.</p>
+          <p class="card__body">
+            The menu changes often. Expect bright acids, delicate smoke, and a calm pace that lets each course land.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee (subtle, editorial) -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>INGREDIENTS • TEMPERATURE • TEXTURE • TIMING •</span>
+      <span>INGREDIENTS • TEMPERATURE • TEXTURE • TIMING •</span>
+      <span>INGREDIENTS • TEMPERATURE • TEXTURE • TIMING •</span>
+    </div>
+  </div>
+
+  <!-- MENU (new format: editorial columns + pairing callout) -->
+  <section id="menu" class="section">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="h2">Menu</h2>
+        <p class="muted">
+          Omakase is offered as a tasting. A la carte items appear occasionally, based on supply and season.
+        </p>
+      </div>
+
+      <div class="menuGrid">
+        <article class="menuCard">
+          <h3 class="menuCard__title">Omakase</h3>
+          <p class="menuCard__meta">18–22 courses • ~2 hours</p>
+          <ul class="menuList">
+            <li>Seasonal sashimi sequence</li>
+            <li>Nigiri progression (temperature-focused)</li>
+            <li>Warm course + soup</li>
+            <li>Dessert (minimal sweetness)</li>
+          </ul>
+          <p class="menuCard__note muted">Dietary notes accommodated when possible with advance notice.</p>
+        </article>
+
+        <article class="menuCard menuCard--light">
+          <h3 class="menuCard__title">Pairing</h3>
+          <p class="menuCard__meta">Sake • wine • tea</p>
+          <p class="menuCard__text">
+            Pairings are built to support the fish — clean, structured, and never louder than the plate.
+          </p>
+
+          <div class="pair">
+            <div class="pair__label">Recommended</div>
+            <div class="pair__value">Tea pairing</div>
+          </div>
+          <div class="pair">
+            <div class="pair__label">Optional</div>
+            <div class="pair__value">Sake flight</div>
+          </div>
+        </article>
+
+        <article class="menuCard menuCard--image">
+          <img src="{% static 'images/menu-wide.png' %}" alt="Omakase spread" loading="lazy">
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY (new format: quote + image + timeline chips) -->
+  <section id="story" class="section section--soft">
+    <div class="container story">
+      <div class="story__left">
+        <h2 class="h2">Story</h2>
+        <p class="lead2">
+          “Authenticity isn’t decoration. It’s decision-making: sourcing, prep, timing, and respect.”
+        </p>
+        <p class="muted">
+          Shiro was created for guests who prefer calm confidence over performance.
+          We build each course around ingredient peak — not trends.
+        </p>
+
+        <div class="chips">
+          <span class="chip">Seasonal sourcing</span>
+          <span class="chip">Rice precision</span>
+          <span class="chip">Minimal garnish</span>
+          <span class="chip">Quiet hospitality</span>
+        </div>
+      </div>
+
+      <div class="story__right">
+        <figure class="frame">
+          <img src="{% static 'images/chef.png' %}" alt="Chef preparing sushi" loading="lazy">
+        </figure>
+        <div class="timeline">
+          <div class="timeRow">
+            <span class="timeRow__year">2006</span>
+            <span class="timeRow__text">Technique foundation</span>
+          </div>
+          <div class="timeRow">
+            <span class="timeRow__year">2014</span>
+            <span class="timeRow__text">Counter-style focus</span>
+          </div>
+          <div class="timeRow">
+            <span class="timeRow__year">2026</span>
+            <span class="timeRow__text">Shiro opens in Vancouver</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE (new format: 2x2 gallery + “rules of the room” list) -->
+  <section id="experience" class="section">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="h2">Experience</h2>
+        <p class="muted">A counter built for focus: clear sightlines, warm lighting, and a pace you can settle into.</p>
+      </div>
+
+      <div class="expGrid">
+        <div class="expGrid__gallery">
+          <img src="{% static 'images/exp-1.png' %}" alt="Nigiri" loading="lazy">
+          <img src="{% static 'images/exp-2.png' %}" alt="Knife detail" loading="lazy">
+          <img src="{% static 'images/exp-3.png' %}" alt="Counter seating" loading="lazy">
+          <img src="{% static 'images/exp-4.png' %}" alt="Seasonal garnish" loading="lazy">
+        </div>
+
+        <div class="expGrid__rules">
+          <h3 class="h3">House notes</h3>
+          <ul class="rules">
+            <li><strong>Timing matters:</strong> nigiri is served immediately — it’s best right away.</li>
+            <li><strong>Phone-free is encouraged:</strong> a calmer room changes the whole night.</li>
+            <li><strong>Allergies:</strong> tell us in advance; substitutions depend on season.</li>
+            <li><strong>Late arrivals:</strong> courses may be condensed to protect pacing.</li>
+          </ul>
+          <a class="btn btn--outlineDark" href="#reserve">Reserve a seat</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT (new format: big address card + hours + contact) -->
+  <section id="visit" class="section section--dark">
+    <div class="container visit">
+      <div class="visit__card">
+        <h2 class="h2 h2--invert">Visit</h2>
+        <p class="muted muted--invert">3330 Main St • Vancouver, BC</p>
+
+        <div class="visit__grid">
+          <div>
+            <h4 class="miniHead">Hours</h4>
+            <p class="muted muted--invert">
+              Mon–Sat: 5:00–10:00 PM<br>
+              Sun: Closed
+            </p>
+          </div>
+          <div>
+            <h4 class="miniHead">Contact</h4>
+            <p class="muted muted--invert">
+              (236) 000-0000<br>
+              hello@shiroomakase.com
+            </p>
+          </div>
+          <div>
+            <h4 class="miniHead">Dress</h4>
+            <p class="muted muted--invert">
+              Smart casual.<br>
+              Comfortable, understated.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="reserve" class="reserve">
+        <h3 class="h3 h3--invert">Reservations</h3>
+        <p class="muted muted--invert">
+          Booking opens 30 days ahead. For private seatings, contact us.
+        </p>
+
+        <!-- (Static form UI — connect to backend later) -->
+        <form class="form">
+          <div class="form__row">
+            <label>
+              <span>Name</span>
+              <input type="text" placeholder="Your name" />
+            </label>
+            <label>
+              <span>Guests</span>
+              <select>
+                <option>1</option><option>2</option><option>3</option><option>4</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form__row">
+            <label>
+              <span>Date</span>
+              <input type="date" />
+            </label>
+            <label>
+              <span>Time</span>
+              <input type="time" />
+            </label>
+          </div>
+
+          <label>
+            <span>Notes (allergies, celebrations)</span>
+            <textarea rows="3" placeholder="Optional"></textarea>
+          </label>
+
+          <button class="btn btn--solid" type="button">Request reservation</button>
+          <p class="fine muted muted--invert"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+{% endblock %}
